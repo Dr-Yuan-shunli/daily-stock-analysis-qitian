@@ -1773,3 +1773,7 @@ worker 会把 `triggered`、`skipped`、`degraded`、`failed` 写入 `alert_trig
 - Agent 可通过 `get_portfolio_snapshot` 获取面向账户的紧凑持仓摘要，默认包含精简风险块，适合控制 Token 开销。
 - 可选参数包括 `account_id`、`cost_method`、`as_of`、`include_positions`、`include_risk`。
 - 若风险块生成失败，快照仍会返回；若当前环境未启用持仓模块，工具会返回结构化 `not_supported`。
+
+## 此 Fork 的场外基金日报
+
+每日工作流替代原股票任务，周一至周五北京时间 22 点读取腾讯基金净值。手动默认仅检查数据。正式运行会把基金数据交给 DeepSeek，使用 LITELLM_MODEL 变量及 STOCK_LIST、DEEPSEEK_API_KEY、EMAIL_SENDER、EMAIL_PASSWORD、EMAIL_RECEIVERS 仓库密钥。发件支持独立的 163、QQ 或 Gmail 邮箱（隐式 TLS，使用授权码），限单个收件地址。

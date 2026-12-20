@@ -1565,3 +1565,7 @@ Technical indicator rules use daily-close edge triggers only. Partial-bar handli
 ---
 
 For more questions, please [submit an Issue](https://github.com/ZhuLinsen/daily_stock_analysis/issues)
+
+## OTC fund digest in this fork
+
+The daily workflow replaces stock analysis at 22:00 China time on weekdays. Manual runs default to NAV checks. Full runs send fund data to DeepSeek using LITELLM_MODEL and repository secrets STOCK_LIST, DEEPSEEK_API_KEY, EMAIL_SENDER, EMAIL_PASSWORD and EMAIL_RECEIVERS. Use a separate 163, QQ or Gmail sender with an app password over implicit TLS and one recipient.
