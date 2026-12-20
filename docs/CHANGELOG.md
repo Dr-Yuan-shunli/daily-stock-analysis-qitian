@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 > For user-friendly release highlights, see the [GitHub Releases](https://github.com/ZhuLinsen/daily_stock_analysis/releases) page.
 
 ## [Unreleased]
+- [改进] 增加独立邮件测试、标准日期和消息标识，仅记录运行编号和 SMTP DATA 状态。
 
 - [新功能] 此分支每日任务改为场外基金净值复盘和独立邮箱投递。
 

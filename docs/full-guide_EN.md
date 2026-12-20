@@ -1569,3 +1569,4 @@ For more questions, please [submit an Issue](https://github.com/ZhuLinsen/daily_
 ## OTC fund digest in this fork
 
 The daily workflow replaces stock analysis at 22:00 China time on weekdays. Manual runs default to NAV checks. Full runs send fund data to DeepSeek using LITELLM_MODEL and repository secrets STOCK_LIST, DEEPSEEK_API_KEY, EMAIL_SENDER, EMAIL_PASSWORD and EMAIL_RECEIVERS. Use a separate 163, QQ or Gmail sender with an app password over implicit TLS and one recipient.
+Select mail_test to send one test email without NAV or AI calls. SMTP 250 means submission only.

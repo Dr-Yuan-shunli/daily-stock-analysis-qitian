@@ -1777,3 +1777,4 @@ worker 会把 `triggered`、`skipped`、`degraded`、`failed` 写入 `alert_trig
 ## 此 Fork 的场外基金日报
 
 每日工作流替代原股票任务，周一至周五北京时间 22 点读取腾讯基金净值。手动默认仅检查数据。正式运行会把基金数据交给 DeepSeek，使用 LITELLM_MODEL 变量及 STOCK_LIST、DEEPSEEK_API_KEY、EMAIL_SENDER、EMAIL_PASSWORD、EMAIL_RECEIVERS 仓库密钥。发件支持独立的 163、QQ 或 Gmail 邮箱（隐式 TLS，使用授权码），限单个收件地址。
+手动勾选 mail_test 可单独发送测试邮件，跳过净值和模型。SMTP 250 仅表示发件服务器接受。

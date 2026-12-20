@@ -9,6 +9,7 @@ import sys
 from datetime import date
 from decimal import Decimal
 from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 from urllib.request import Request, urlopen
 
 
@@ -49,7 +50,14 @@ def summarize(data):
     return result
 
 
-def deliver(body):
+class TrackedSMTP(smtplib.SMTP_SSL):
+    def data(self, msg):
+        code, reply = super().data(msg)
+        print("SMTP DATA status:", code)
+        return code, reply
+
+
+def deliver(body, test=False):
     sender = os.environ["EMAIL_SENDER"].strip()
     receiver = os.environ["EMAIL_RECEIVERS"].strip()
     if sender.lower() == receiver.lower():
@@ -58,15 +66,26 @@ def deliver(body):
             "gmail.com": "smtp.gmail.com"}[sender.split("@")[-1].lower()]
     msg = EmailMessage()
     msg["From"], msg["To"], msg["Subject"] = sender, receiver, "场外基金净值日报"
+    marker = os.environ.get("GITHUB_RUN_ID", "local")
+    if test:
+        msg.replace_header("Subject", f"邮箱连通测试 {marker}")
+    msg["Date"] = formatdate(usegmt=True)
+    msg["Message-ID"] = make_msgid(idstring=marker, domain=host.removeprefix("smtp."))
     msg.set_content(body)
-    with smtplib.SMTP_SSL(host, context=ssl.create_default_context(), timeout=35) as smtp:
+    print("Mail reference:", marker)
+    with TrackedSMTP(host, context=ssl.create_default_context(), timeout=35) as smtp:
         smtp.login(sender, os.environ["EMAIL_PASSWORD"])
-        smtp.send_message(msg)
+        if smtp.send_message(msg, from_addr=sender, to_addrs=[receiver]):
+            raise RuntimeError("Recipient refused")
 
 
 def main():
     stage = "NAV"
     try:
+        if "--mail-test" in sys.argv:
+            stage = "SMTP"
+            deliver("这是一封邮箱连通测试邮件，无需回复。", test=True)
+            return
         data, count = quotes(os.environ["STOCK_LIST"].split(","))
         print("Valid NAV records:", count)
         if "--check" in sys.argv:
